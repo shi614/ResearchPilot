@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+.pytest_cache
+**/__pycache__
+*.py[cod]
+.vscode
+.idea
+.streamlit/secrets.toml
+data/*
+!data/uploads/.gitkeep
+!data/chroma/.gitkeep
+reports/*

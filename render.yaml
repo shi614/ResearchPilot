@@ -1,0 +1,25 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: researchpilot
+    runtime: docker
+    plan: starter            # a persistent disk requires a paid instance
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    disk:
+      name: researchpilot-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      # Secrets: Render prompts for these on first deploy (never committed).
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
