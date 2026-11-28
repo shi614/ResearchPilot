@@ -1,16 +1,17 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 # Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+#
+# Free plan: no persistent disk, so data under /app/data (history, knowledge base,
+# uploads, reports) is wiped whenever the service restarts, redeploys or sleeps
+# (after 15 min without traffic). For persistence, switch to plan: starter and add:
+#   disk: { name: researchpilot-data, mountPath: /app/data, sizeGB: 1 }
 services:
   - type: web
     name: researchpilot
     runtime: docker
-    plan: starter            # a persistent disk requires a paid instance
+    plan: free
     healthCheckPath: /_stcore/health
     autoDeploy: true
-    disk:
-      name: researchpilot-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
       # Secrets: Render prompts for these on first deploy (never committed).
       - key: GEMINI_API_KEY
